@@ -32,7 +32,7 @@ jobs:
         run: |
           set -euo pipefail
           tar -xzf /tmp/site.tar.gz -C "$GITHUB_WORKSPACE"
-          rm -f .github/workflows/bootstrap.yml
+          rm -f .github/workflows/pages.yml
 
       - name: Commit the site
         run: |
