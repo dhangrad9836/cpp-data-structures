@@ -1,0 +1,56 @@
+name: Bootstrap site
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  bootstrap:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Download the site archive
+        run: |
+          set -euo pipefail
+          landing="https://tmpfiles.org/wMAxrtvG7RG5/site.tar.gz"
+          url=$(curl -fsSL -m 60 "$landing" | grep -o 'https://tmpfiles.org/dl/[^"]*' | head -n 1)
+          test -n "$url"
+          curl -fsSL -m 120 -o /tmp/site.tar.gz "$url"
+          echo "82206d7cf8d0341827b78c1698e7ff87bc9cd3c467a4a4df27256f505b067790  /tmp/site.tar.gz" | sha256sum -c -
+
+      - name: Unpack the site
+        run: |
+          set -euo pipefail
+          tar -xzf /tmp/site.tar.gz -C "$GITHUB_WORKSPACE"
+          rm -f .github/workflows/bootstrap.yml
+
+      - name: Commit the site
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Add the C++ textbook site"
+          git push
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
