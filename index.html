@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C++ Programming &amp; Data Structures — An Interactive Textbook</title>
+<meta name="description" content="An interactive, Liang-style course in C++ programming, data structures and algorithms: readings, runnable examples, step-by-step walkthroughs, practice problems and solutions.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='26' fill='white' text-anchor='middle'%3EC%2B%2B%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css?v=4">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <button class="icon-btn only-narrow" id="menu-btn" aria-label="Open contents">☰</button>
+  <a class="brand" href="#/">
+    <span class="brand-mark">C++</span>
+    <span class="brand-text">
+      <strong>C++ &amp; Data Structures</strong>
+      <small>An interactive textbook</small>
+    </span>
+  </a>
+
+  <div class="search" role="search">
+    <input id="search-input" type="search" placeholder="Search chapters, topics, keywords…" autocomplete="off" aria-label="Search the textbook">
+    <div class="search-results" id="search-results" hidden></div>
+  </div>
+
+  <nav class="top-actions">
+    <a class="ghost-btn" href="#/playground">Playground</a>
+    <div class="progress-pill" id="progress-pill" title="Chapters completed">
+      <span class="pp-bar"><i id="pp-fill"></i></span>
+      <span id="pp-text">0 / 27</span>
+    </div>
+  </nav>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-inner">
+      <p class="side-label">Contents</p>
+      <nav id="nav" class="nav"></nav>
+      <div class="side-foot">
+        <a href="#/playground">Code playground</a>
+        <a href="README.md">About this book</a>
+      </div>
+    </div>
+  </aside>
+
+  <main id="main" class="content" tabindex="-1"></main>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+
+<script>
+  window.CURRICULUM = { chapters: [], add: function (c) { this.chapters.push(c); } };
+</script>
+
+<!-- Content modules: each file adds chapters with window.CURRICULUM.add(...) -->
+<script src="content/ch01-02.js"></script>
+<script src="content/ch03-04.js"></script>
+<script src="content/ch05-06.js"></script>
+<script src="content/ch07-08.js"></script>
+<script src="content/ch09-11.js"></script>
+<script src="content/ch12-14.js"></script>
+<script src="content/ch15-17.js"></script>
+<script src="content/ch18-19.js"></script>
+<script src="content/ch20-21.js"></script>
+<script src="content/ch22-23.js"></script>
+<script src="content/ch24-25.js"></script>
+<script src="content/ch26-27.js"></script>
+
+<script src="js/app.js?v=4"></script>
+</body>
+</html>
